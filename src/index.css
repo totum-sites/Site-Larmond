@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 50% 98%;
+    --foreground: 18 46% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 18 46% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 18 46% 11%;
+    --primary: 18 46% 11%;
+    --primary-foreground: 40 50% 98%;
+    --secondary: 30 35% 90%;
+    --secondary-foreground: 18 46% 11%;
+    --muted: 30 20% 90%;
+    --muted-foreground: 30 25% 44%;
+    --accent: 30 35% 52%;
+    --accent-foreground: 40 50% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 35% 85%;
+    --input: 30 35% 85%;
+    --ring: 30 35% 52%;
+    --radius: 0.625rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-chocolate font-inter antialiased;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+
+  ::selection {
+    background-color: rgba(196, 149, 106, 0.3);
+    color: #2C1810;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* Focus visible styles for accessibility */
+  :focus-visible {
+    outline: 2px solid #C4956A;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .label-uppercase {
+    @apply text-xs font-medium tracking-[0.2em] uppercase text-taupe font-inter;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-caramel text-cream px-8 py-4 rounded-lg font-inter font-medium text-base transition-all duration-300 hover:bg-deep-caramel hover:-translate-y-0.5 hover:shadow-cta;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-caramel text-caramel px-7 py-3.5 rounded-lg font-inter font-medium text-base transition-all duration-300 hover:bg-caramel hover:text-cream;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center gap-2 border border-white/50 text-cream px-7 py-3.5 rounded-lg font-inter font-medium text-base transition-all duration-300 hover:border-white hover:bg-white/[0.08];
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32 px-6 md:px-[5vw];
+  }
+
+  .content-max-width {
+    @apply max-w-[1280px] mx-auto;
+  }
+
+  .card-luxury {
+    @apply bg-white rounded-2xl shadow-card border border-caramel/15 overflow-hidden transition-all duration-400 hover:-translate-y-1.5 hover:shadow-card-hover;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
